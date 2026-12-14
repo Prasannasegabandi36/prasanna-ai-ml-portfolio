@@ -62,6 +62,19 @@ const education = [
 
 const experience = [
   {
+    role: "Waterlogging Research Project",
+    company: "IIT Guwahati",
+    year: "Aug 2026 – Present",
+    color: "expPink",
+    highlight: "Water segmentation and depth estimation under the supervision of Prof. Teena Sharma.",
+    points: [
+      "Test SegFormer and Mask2Former on outdoor images to identify standing water.",
+      "Examine how reflections and vegetation affect the water boundaries predicted by each model.",
+      "Compare monocular depth predictions with field measurements and investigate how camera geometry could help estimate water depth."
+    ],
+    learned: ["PyTorch", "OpenCV", "Image Segmentation", "Monocular Depth Estimation"]
+  },
+  {
     role: "Data Science Work",
     company: "Unified Mentor",
     year: "2026 - Present",
@@ -197,15 +210,36 @@ const aiTopics = [
 
 const projects = [
   {
-    title: "Automatic Number Plate Recognition (ANPR)",
+    title: "AeroTraffic AI Counter",
+    category: "Computer Vision",
+    year: "2026",
+    image: "🚁",
+    tech: ["YOLO11", "SAHI", "FastAPI", "React"],
+    desc: "Counts vehicles in aerial images. SAHI splits each image into smaller tiles so YOLO can spot tiny vehicles more easily.",
+    impact: "Reviewers can add missed vehicles or remove false detections before finalizing the count.",
+    github: "https://github.com/Prasannasegabandi36/AeroTrafficAI",
+    video: "https://youtu.be/fu6m6j1qqRk"
+  },
+  {
+    title: "Number Plate Detection & Recognition (ANPR)",
     category: "Computer Vision",
     year: "2026",
     image: "🚘",
     tech: ["Python", "YOLO", "OpenCV", "EasyOCR"],
     desc: "A computer vision pipeline that detects vehicle number plates using YOLO and reads plate text using EasyOCR.",
-    impact: "Combines number plate detection, image cropping, and optical character recognition.",
-    github: null,
+    impact: "OpenCV crops the detected plate so EasyOCR reads only the plate region.",
+    github: "https://github.com/Prasannasegabandi36/ANPR-YOLO-EasyOCR",
     live: null
+  },
+  {
+    title: "AgriSense AI",
+    category: "Agriculture",
+    year: "2026",
+    image: "🌱",
+    tech: ["React", "FastAPI", "PostgreSQL"],
+    desc: "A farm management dashboard where growers organize farm profiles and generate reports from their own records.",
+    impact: "Rule-based reports flag missing measurements so growers can see what still needs to be recorded.",
+    github: "https://github.com/Prasannasegabandi36/AgriSense-AI"
   },
   {
     title: "Flood-Water Image Segmentation",
@@ -332,7 +366,9 @@ She is learning data science, mathematics, computing, machine learning, deep lea
 • Deployment: Streamlit, Streamlit Cloud, Vercel, Git, GitHub, VS Code, Jupyter, Google Colab`,
 
   projects: `Major Projects:
+• AeroTraffic AI Counter — aerial vehicle counting with YOLO11 and SAHI
 • Automatic Number Plate Recognition (ANPR) — YOLO, OpenCV, and EasyOCR
+• AgriSense AI — farm records and rule-based reporting
 • Flood-Water Image Segmentation — PyTorch, SegFormer, and OpenCV
 • AI Medicine Safety Assistant
 • Multi-Agent AI Career Assistant
@@ -344,6 +380,7 @@ She is learning data science, mathematics, computing, machine learning, deep lea
 These projects show her skills in AI/ML, deep learning, computer vision, GenAI, Streamlit apps, dashboards, NLP, agriculture AI, healthcare AI, and business analytics.`,
 
   experience: `Experience:
+• IIT Guwahati — Waterlogging research under Prof. Teena Sharma, Aug 2026 – Present
 • Unified Mentor — Data Science Work, 2026 - Present
 • Micro Information Technology Services — AI/ML Project Work, 2025
 
@@ -374,6 +411,20 @@ She has around 1+ year of hands-on experience through AI/ML projects, Data Scien
 
 function getBotReply(message) {
   const text = message.toLowerCase().trim();
+
+  if (/water\s*logging|flood depth|water depth/.test(text)) {
+    return [experience[0].company, experience[0].year, experience[0].highlight, ...experience[0].points].join("\n");
+  }
+  const matchedProject = /agri\s*sens|farm management/.test(text)
+    ? projects.find((project) => project.title === "AgriSense AI")
+    : /aero\s*traffic|aerial traffic|traffic counter/.test(text)
+    ? projects.find((project) => project.title.includes("AeroTraffic"))
+    : /anpr|number plate|license plate/.test(text)
+      ? projects.find((project) => project.title.includes("ANPR"))
+      : null;
+  if (matchedProject) {
+    return [matchedProject.title, matchedProject.desc, matchedProject.impact, matchedProject.github, matchedProject.video].filter(Boolean).join("\n");
+  }
 
   if (!text) {
     return "Please type a question about Prasanna's resume, skills, projects, experience, education, or contact details.";
@@ -553,7 +604,7 @@ function App() {
     }
   ]);
 
-  const categories = ["All", "Computer Vision", "GenAI", "Agentic AI", "Healthcare AI", "ML", "Data Science"];
+  const categories = ["All", "Computer Vision", "Agriculture", "GenAI", "Agentic AI", "Healthcare AI", "ML", "Data Science"];
 
   const filteredProjects =
     activeFilter === "All"
@@ -788,7 +839,7 @@ function App() {
       <section id="experience" className="section sectionExperience">
         <div className="sectionHeader">
           <span>Experience</span>
-          <h2>Work I Practiced Through Real Projects</h2>
+          <h2>Research & Professional Experience</h2>
         </div>
 
         <div className="experienceGrid">
@@ -948,6 +999,7 @@ function App() {
 
               <div className="projectLinks">
                 {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub</a>}
+                {project.video && <a href={project.video} target="_blank" rel="noreferrer">Watch Demo</a>}
                 {project.live && project.live !== "#" && <a href={project.live} target="_blank" rel="noreferrer">Live Demo</a>}
               </div>
             </div>
@@ -1131,3 +1183,4 @@ function App() {
 }
 
 createRoot(document.getElementById("root")).render(<App />);
+
