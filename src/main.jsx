@@ -47,7 +47,7 @@ const education = [
   {
     degree: "Senior Secondary",
     institute: "Board of Intermediate Education, Andhra Pradesh",
-    score: "90.0%",
+    score: "89.3%",
     year: "2021",
     note: "Built strong academic fundamentals and analytical thinking."
   },
@@ -62,15 +62,15 @@ const education = [
 
 const experience = [
   {
-    role: "Waterlogging Research Project",
+    role: "Waterlogging Research — Water Segmentation and Depth Estimation",
     company: "IIT Guwahati",
     year: "Aug 2026 – Present",
     color: "expPink",
-    highlight: "Water segmentation and depth estimation under the supervision of Prof. Teena Sharma.",
+    highlight: "Supervised by Prof. Teena Sharma",
     points: [
-      "Test SegFormer and Mask2Former on outdoor images to identify standing water.",
-      "Examine how reflections and vegetation affect the water boundaries predicted by each model.",
-      "Compare monocular depth predictions with field measurements and investigate how camera geometry could help estimate water depth."
+      "Evaluate SegFormer and Mask2Former for detecting standing water in outdoor images.",
+      "Analyze how reflections and vegetation affect water boundary detection.",
+      "Compare depth predictions with measured water levels and investigate how camera height and angle affect estimates."
     ],
     learned: ["PyTorch", "OpenCV", "Image Segmentation", "Monocular Depth Estimation"]
   },
@@ -349,7 +349,7 @@ She focuses on building useful projects that can be deployed and explained clear
   education: `Education:
 • BSc (Hons) in Data Science and Artificial Intelligence — IIT Guwahati
 • Current CGPA: 7.53
-• Senior Secondary: 90.0%
+• Senior Secondary: 89.3%
 • Secondary: 93.0%
 
 She is learning data science, mathematics, computing, machine learning, deep learning, and applied AI.`,
@@ -844,7 +844,7 @@ function App() {
 
         <div className="experienceGrid">
           {experience.map((item, index) => (
-            <div className={`experienceCard ${item.color}`} key={index}>
+            <div className={`experienceCard ${item.color}`} key={index} style={index === 0 ? { gridColumn: "1 / -1" } : undefined}>
               <div className="experienceTop">
                 <div>
                   <h3>{item.company}</h3>
